@@ -1,16 +1,6 @@
 import { StorageService } from '@/services/storage';
 import type { CardBase, Cells } from '@/types/cards';
 
-/**
- * Layout store shared by every card space (Bookmarks, Sessions, ...).
- *
- * A store keeps an ordered list of cells (`null` = empty cell) in extension
- * storage. Each space adds its own fields to its cards through `readExtra`.
- * The state lives in memory for the lifetime of the page, so every component
- * works on the same, latest data, and changes made by other Helm tabs are
- * picked up through storage events.
- */
-
 const MAX_CELLS = 400;
 const MAX_TRACKED_REVISIONS = 50;
 
@@ -23,21 +13,16 @@ export interface CardStore<Card extends CardBase> {
   subscribe: (listener: () => void) => () => void;
   getSnapshot: () => CardSnapshot<Card>;
   ensureLoaded: () => Promise<void>;
-  /** Puts the card in the first free cell. False when the id already exists. */
   add: (card: Card) => Promise<boolean>;
   patch: (id: string, change: (card: Card) => Card) => Promise<void>;
-  /** Removes a card; its cell stays in place as an empty cell. */
   remove: (id: string) => Promise<void>;
   toggleCollapsed: (id: string) => Promise<void>;
-  /** Moves a card into a cell, swapping with the card that is there. */
   move: (id: string, toIndex: number) => Promise<void>;
-  /** Forgets cards whose id is not in the set. */
   keepOnly: (ids: ReadonlySet<string>) => Promise<void>;
 }
 
 interface CardStoreOptions<Extra extends object> {
   storageKey: string;
-  /** Reads (and validates) the space's own fields from stored data. */
   readExtra?: (raw: Record<string, unknown>) => Extra;
 }
 
@@ -72,7 +57,6 @@ export const createCardStore = <Extra extends object = object>({
           collapsed: raw.collapsed === true,
         } as Card);
       } else {
-        // Keep the position of broken or duplicated entries as an empty cell.
         cells.push(null);
       }
     }
@@ -92,12 +76,13 @@ export const createCardStore = <Extra extends object = object>({
     listeners.forEach((listener) => listener());
   };
 
-  const persist = (rev: string, cells: Cells<Card>): void => {
+  const persist = (rev: string, cells: Cells<Card>): Promise<void> => {
     writeChain = writeChain
       .then(() => StorageService.set(storageKey, { version: 1, rev, cells }))
       .catch((error) => {
         console.error(`[${storageKey}] Failed to save:`, error);
       });
+    return writeChain;
   };
 
   const watchOtherTabs = (): void => {
@@ -143,11 +128,6 @@ export const createCardStore = <Extra extends object = object>({
     return loading;
   };
 
-  /**
-   * Applies `mutate` to the current cells. Returning undefined (or equal cells)
-   * changes nothing. It runs synchronously once the store is loaded, so
-   * concurrent callers can never overwrite each other's changes.
-   */
   const update = async (
     mutate: (cells: Cells<Card>) => Cells<Card> | undefined,
   ): Promise<void> => {
@@ -164,7 +144,7 @@ export const createCardStore = <Extra extends object = object>({
     if (ownRevisions.length > MAX_TRACKED_REVISIONS) ownRevisions.shift();
 
     emit({ loaded: true, cells });
-    persist(rev, cells);
+    await persist(rev, cells);
   };
 
   const patch = (id: string, change: (card: Card) => Card): Promise<void> =>

@@ -1,6 +1,6 @@
 # Helm
 
-Helm is a calm, wallpaper-first new tab environment for Chrome. It turns your blank new tab into a customizable workspace with quick access to your favorite websites, bookmarks, saved sessions, notes, weather, and more.
+Helm is a calm, wallpaper-first new tab environment for Chrome. It turns your blank new tab into a customizable workspace with quick access to your favorite websites, bookmarks, saved sessions, notes, tasks, weather, and more.
 
 **Your new tab should be a useful workspace, not just a blank page.**
 
@@ -51,6 +51,15 @@ Keep lightweight notes right alongside your bookmarks and sessions.
 - Rename, copy, and delete notes
 - Organize notes using the same flexible card layout as other spaces
 
+### Tasks
+
+Organize to-dos into lists and keep track of what needs to get done.
+
+- Create task lists and add tasks
+- Mark tasks as complete and reorder or move them between lists
+- Add descriptions and reminders to individual tasks
+- Receive Chrome notifications when reminders are due
+
 ### Other Features
 
 - Weather with location search
@@ -59,17 +68,15 @@ Keep lightweight notes right alongside your bookmarks and sessions.
 
 ## Roadmap
 
-Helm is actively evolving. The following features are planned for future releases:
+Helm is actively evolving, with the next releases focused on improving the experience and making it more flexible.
 
-**Workspaces**
-- Organize browsing around projects and contexts
-- Associate sessions and browser activity with workspaces
-- Quickly switch between workspaces
+**UI Enhancements**
+- Visual refinements and interaction improvements
+- Usability and consistency improvements across spaces
 
-**Productivity**
-- Lightweight task management
-- Reminders associated with browser activity
-- Quick capture from the new tab page
+**Custom Spaces**
+- Create and configure your own spaces
+- Organize different kinds of content in a workspace that suits your needs
 
 ## Tech Stack
 
@@ -119,7 +126,8 @@ Helm does not require an account or backend. Application data is stored locally 
 
 - **Bookmarks:** Helm accesses your Chrome bookmarks directly and stores your selected folders and layout preferences.
 - **Sessions:** Saved session information, including tab titles and URLs, is stored locally.
-- **Notes:** Notes are saved automatically.
+- **Notes and Tasks:** Your notes, task lists, task details, and reminder settings are stored locally.
+- **Reminders:** Chrome notifications are used to alert you when a task reminder is due.
 - **Wallpapers:** Custom wallpapers are stored locally in IndexedDB.
 - **Weather:** Weather data is retrieved from Open-Meteo when the feature is used.
 - **Quick Access:** Favicons are retrieved from Google's favicon service and cached locally.

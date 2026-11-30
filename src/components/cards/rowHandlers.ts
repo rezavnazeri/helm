@@ -15,7 +15,6 @@ interface RowHandlerOptions {
   onStartRename: () => void;
 }
 
-/** Ctrl/Cmd = background tab, Shift = new window, both = foreground tab. */
 const dispositionFor = (event: MouseEvent): OpenDisposition => {
   const modifier = event.ctrlKey || event.metaKey;
 
@@ -25,12 +24,6 @@ const dispositionFor = (event: MouseEvent): OpenDisposition => {
   return 'current';
 };
 
-/**
- * Behaviour shared by every row of links (bookmarks, session tabs): open with
- * click, modifier keys or middle click, a context menu on right click, the
- * keyboard, and the "more options" button. Rows only differ in how they look,
- * so each one spreads these props onto its own markup.
- */
 export const rowHandlers = ({
   id,
   renaming,
@@ -45,7 +38,6 @@ export const rowHandlers = ({
       if (!renaming) onOpen(dispositionFor(event));
     },
     onMouseDown: (event: MouseEvent<HTMLElement>) => {
-      // Stops the browser's middle-click autoscroll; auxclick opens the tab.
       if (event.button === 1) event.preventDefault();
     },
     onAuxClick: (event: MouseEvent<HTMLElement>) => {
@@ -55,7 +47,6 @@ export const rowHandlers = ({
     },
     onContextMenu: (event: MouseEvent<HTMLElement>) => {
       event.preventDefault();
-      // Do not let the card's own menu open as well.
       event.stopPropagation();
       onOpenMenu(menuRequestFromContextEvent(event, 'row', id));
     },

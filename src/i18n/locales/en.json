@@ -152,7 +152,7 @@
     "copied": "Note Copied!",
     "delete": "Delete note",
     "emptyTitle": "No notes yet",
-    "emptyHint": "Jot down anything you want to keep close.",
+    "emptyHint": "Write down anything you want to keep close.",
     "addNote": "Add a note"
   },
   "app": {
@@ -286,7 +286,7 @@
     "invalidBackup": "Invalid backup file"
   },
   "about": {
-    "version": "Version 0.6.0",
+    "version": "Version 0.7.0",
     "description": "Helm is an open-source, local-first new-tab experience for your browser.",
     "github": "GitHub",
     "licenses": "Licenses",
@@ -305,7 +305,8 @@
     "add": "Add",
     "newBookmark": "New bookmark",
     "newSession": "New session",
-    "newNote": "New note"
+    "newNote": "New note",
+    "newTaskList": "New task list"
   },
   "quickAccess": {
     "add": "Add shortcut",
@@ -324,5 +325,33 @@
     "added": "Added",
     "noFolders": "No bookmark folders found.",
     "submit": "Add folder"
+  },
+  "tasks": {
+    "defaultListName": "New task list",
+    "listOptions": "Task list options",
+    "taskOptions": "Task options",
+    "renameList": "Rename task list",
+    "deleteList": "Delete task list",
+    "renameTask": "Rename task",
+    "deleteTask": "Delete task",
+    "addTask": "Add task",
+    "emptyTitle": "No task lists yet",
+    "emptyHint": "Create a list to keep track of the things you need to do.",
+    "emptyList": "No tasks in this list",
+    "newTaskTitle": "Task title",
+    "markComplete": "Mark task as complete",
+    "markIncomplete": "Mark task as incomplete",
+    "description": "Description",
+    "descriptionPlaceholder": "Add a note about this task…",
+    "setReminder": "Set reminder",
+    "removeReminder": "Remove reminder",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "time": "Time",
+    "timeFormatHint": "(24-hour)",
+    "invalidTime": "Enter a valid 24-hour time (HH:MM).",
+    "notificationPermission": "Notifications are blocked. Allow them in Chrome extension settings to use reminders.",
+    "hours": "Hours",
+    "minutes": "Minutes"
   }
 }

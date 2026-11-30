@@ -11,9 +11,6 @@ export const NoteStore = createCardStore<NoteExtra>({
   readExtra: (raw) => ({ name: clip(raw.name, 200), text: clip(raw.text, MAX_NOTE_LENGTH) }),
 });
 
-// The note whose text box should take focus once it is on screen. Creating a
-// note can happen while another space is shown, so the request has to outlive
-// the component that made it.
 let pendingFocusId: string | null = null;
 
 export const consumeNoteFocus = (id: string): boolean => {
@@ -22,11 +19,6 @@ export const consumeNoteFocus = (id: string): boolean => {
   return true;
 };
 
-/**
- * Adds an empty note named by `nameFor(n)`, using the lowest number n (from 0)
- * that no other note already uses. Returns the new note's id, or null when it could
- * not be added.
- */
 export const createNote = async (
   nameFor: (number: number) => string,
 ): Promise<string | null> => {
@@ -37,7 +29,6 @@ export const createNote = async (
   while (taken.has(nameFor(number))) number += 1;
 
   const id = crypto.randomUUID();
-  // Set first: adding re-renders the space, which may mount the text box at once.
   pendingFocusId = id;
 
   const added = await NoteStore.add({

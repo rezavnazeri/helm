@@ -18,6 +18,8 @@ import BehaviorSettings from './BehaviorSettings';
 import DataSettings from './DataSettings';
 import AboutSettings from './AboutSettings';
 
+let lastActiveSettingsGroup: SettingsGroup = 'general';
+
 interface SettingsDialogProps {
   isOpen: boolean;
   onClose: () => void;
@@ -40,7 +42,12 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
 }) => {
   const { t } = useI18n();
   const [activeGroup, setActiveGroup] =
-    useState<SettingsGroup>('general');
+    useState<SettingsGroup>(() => lastActiveSettingsGroup);
+
+  const selectGroup = (group: SettingsGroup) => {
+    lastActiveSettingsGroup = group;
+    setActiveGroup(group);
+  };
 
   if (!isOpen) return null;
 
@@ -90,7 +97,7 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                 className={`settings-group-item ${
                   activeGroup === group ? 'active' : ''
                 }`}
-                onClick={() => setActiveGroup(group)}
+                onClick={() => selectGroup(group)}
               >
                 <Icon
                   name={SETTINGS_GROUP_ICONS[group]}

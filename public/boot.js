@@ -1,6 +1,3 @@
-// Runs before the app bundle: puts the saved theme and wallpaper on <html> so the
-// first painted frame already looks right. Everything here is synchronous except
-// the custom-wallpaper read, which runs while the bundle is still downloading.
 (() => {
   const BOOTSTRAP_KEY = 'helm-bootstrap-settings';
   const DEFAULT_WALLPAPER = '/wallpapers/default.webp';
@@ -10,7 +7,7 @@
   try {
     settings = JSON.parse(localStorage.getItem(BOOTSTRAP_KEY));
   } catch {
-    // Startup cache is optional; React loads the authoritative settings.
+    
   }
   if (!settings || typeof settings !== 'object') return;
 
@@ -36,8 +33,6 @@
   }
 
   if (settings.wallpaper === 'custom') {
-    // Same database as src/services/customWallpaper.ts. The app picks this result
-    // up (window.__helm) instead of reading the image a second time.
     window.__helm = {
       customWallpaper: new Promise((resolve) => {
         try {
@@ -61,7 +56,6 @@
       }),
     };
   } else {
-    // The app saves the resolved URL of any built-in wallpaper; old caches only knew "default".
     setWallpaper(settings.wallpaperUrl || DEFAULT_WALLPAPER);
   }
 })();

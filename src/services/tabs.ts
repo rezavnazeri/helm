@@ -24,7 +24,6 @@ export const TabsService = {
   isAvailable: (): boolean =>
     typeof chrome !== 'undefined' && Boolean(chrome.tabs?.query),
 
-  /** Open tabs (and tab groups) of the window Helm is in, in tab order. */
   getWindowTabs: async (): Promise<WindowTabs> => {
     const [rawTabs, rawGroups] = await Promise.all([
       chrome.tabs.query({ currentWindow: true }),

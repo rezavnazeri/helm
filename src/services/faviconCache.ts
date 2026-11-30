@@ -1,14 +1,5 @@
 import { StorageService } from '@/services/storage';
 
-/**
- * Persistent favicon cache for Quick Access.
- *
- * Icons are downloaded once, stored as data URLs in extension storage and then
- * served locally, so opening a new tab does not trigger any favicon requests.
- * Entries are keyed by origin and refreshed in the background once they are
- * older than MAX_AGE_MS (the stale icon keeps being shown in the meantime).
- */
-
 const STORAGE_KEY = 'faviconCache';
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_ICON_BYTES = 256 * 1024;
@@ -128,11 +119,6 @@ export const FaviconCache = {
     return { icons, stale };
   },
 
-  /**
-   * Downloads the icon for `pageUrl` (from `source`) and stores it. Resolves to
-   * the data URL, or undefined when the icon could not be fetched. Parallel
-   * calls for the same origin share one request.
-   */
   fetchAndStore: (pageUrl: string, source: string = remoteFaviconUrl(pageUrl)): Promise<string | undefined> => {
     const key = keyFor(pageUrl);
     const running = inFlight.get(key);

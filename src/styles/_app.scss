@@ -51,7 +51,6 @@
   will-change: transform;
 }
 
-// While a drag is under way the slider follows the pointer without easing.
 .app-content-slider.is-dragging {
   transition: none;
 }
@@ -63,7 +62,6 @@ html.is-space-dragging * {
 }
 
 .app-content-space {
-  // Vertical scrolling stays with the browser; horizontal movement is ours.
   touch-action: pan-y;
   position: relative;
   flex: 0 0 100%;

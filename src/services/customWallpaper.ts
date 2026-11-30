@@ -67,7 +67,6 @@ const MAX_STORAGE_BYTES = 32 * 1024 * 1024;
 const MAX_EDGE = 2560;
 const WALLPAPER_QUALITY = 0.88;
 
-/** Shrinks (and re-encodes as WebP) images that are larger than they need to be. */
 async function downscale(file: Blob, image: HTMLImageElement, width: number, height: number) {
   const scale = Math.min(1, MAX_EDGE / Math.max(width, height));
   if (scale === 1 && file.size <= 1.5 * 1024 * 1024) return { blob: file, width, height };

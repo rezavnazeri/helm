@@ -9,7 +9,6 @@
 html,
 body {
   height: 100%;
-  // A horizontal swipe must not trigger the browser's back/forward navigation.
   overscroll-behavior-x: none;
   overflow: hidden;
   font-family: var(--font-family);
@@ -18,8 +17,6 @@ body {
   transition: var(--theme-transition);
 }
 
-// Wallpaper and its dimming are painted by <html> itself, so they show up with the
-// first frame instead of waiting for the app to mount. The dim is the top layer.
 html {
   background-color: var(--bg);
   background-image:

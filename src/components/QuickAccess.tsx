@@ -345,11 +345,11 @@ const QuickAccess: React.FC<QuickAccessProps> = ({ position }) => {
           onClick={(e) => e.stopPropagation()}
         >
           <button type="button" onClick={editShortcut}>
-            <Icon name="edit" size={16} className="context-icon" />
+            <Icon name="edit" variant="solid" size={16} className="context-icon" />
             {t('quickAccess.edit')}
           </button>
           <button type="button" onClick={() => void removeShortcut()}>
-            <Icon name="delete" size={16} className="context-icon" />
+            <Icon name="delete" variant="solid" size={16} className="context-icon" />
             {t('common.remove')}
           </button>
         </div>

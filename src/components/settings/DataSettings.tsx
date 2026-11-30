@@ -10,7 +10,12 @@ const DataSettings: React.FC = () => {
 
   const exportData = async () => {
     try {
-      const result = await chrome.storage.local.get(null);
+      const [result, taskData] = await Promise.all([
+        chrome.storage.local.get(null),
+        chrome.storage.local.get('taskSpace'),
+      ]);
+      // Keep the complete task-space payload (including its sparse cell positions) in backups.
+      if (taskData.taskSpace !== undefined) result.taskSpace = taskData.taskSpace;
       delete result.faviconCache;
       const blob = new Blob(
         [JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), ...result }, null, 2)],
@@ -38,7 +43,7 @@ const DataSettings: React.FC = () => {
       if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
 
       const record = parsed as Record<string, unknown>;
-      const allowed = ['settings', 'bookmarkSpace', 'sessionSpace', 'noteSpace', 'quickAccessShortcuts', 'todos', 'notes'];
+      const allowed = ['settings', 'bookmarkSpace', 'sessionSpace', 'taskSpace', 'noteSpace', 'quickAccessShortcuts', 'todos', 'notes'];
       const payload = Object.fromEntries(
         allowed.filter((key) => key in record).map((key) => [key, record[key]]),
       );

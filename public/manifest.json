@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Helm",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "A calm, wallpaper-first new tab environment.",
   "chrome_url_overrides": {
     "newtab": "index.html"
@@ -11,6 +11,7 @@
     "bookmarks",
     "tabs",
     "alarms",
+    "notifications",
     "management",
     "favicon",
     "tabGroups"
@@ -29,5 +30,8 @@
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: https://www.google.com https://*.gstatic.com"
+  },
+  "background": {
+    "service_worker": "background.js"
   }
 }

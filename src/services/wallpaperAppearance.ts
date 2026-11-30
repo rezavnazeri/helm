@@ -73,8 +73,6 @@ export async function detectImageTheme(
       height,
     ).data;
 
-    // Analyze only the top 30% of the wallpaper.
-    // This corresponds more closely to the area behind Helm's header.
     const analysisHeight = Math.max(
       1,
       Math.ceil(height * TOP_REGION),

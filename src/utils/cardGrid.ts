@@ -14,11 +14,6 @@ export const lastOccupiedIndex = (
   return -1;
 };
 
-/**
- * Rows that exist as drop targets: the reserved rows, plus one row below the
- * last row that holds a card. `ignoreId` leaves the dragged card out, so it
- * cannot be the one that "unlocks" the row it is moving into.
- */
 export const getRowCount = (
   cells: Cells<CardBase>,
   columns: number,

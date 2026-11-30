@@ -286,7 +286,7 @@
     "invalidBackup": "فایل پشتیبان نامعتبر است"
   },
   "about": {
-    "version": "نسخه 0.6.0",
+    "version": "نسخه 0.7.0",
     "description": "Helm یک تجربه تب جدید متن‌باز و محلی برای مرورگر شماست.",
     "github": "گیت‌هاب",
     "licenses": "مجوزها",
@@ -305,7 +305,8 @@
     "add": "افزودن",
     "newBookmark": "نشانک جدید",
     "newSession": "جلسه جدید",
-    "newNote": "یادداشت جدید"
+    "newNote": "یادداشت جدید",
+    "newTaskList": "فهرست کار جدید"
   },
   "quickAccess": {
     "add": "افزودن میانبر",
@@ -324,5 +325,33 @@
     "added": "افزوده شده",
     "noFolders": "هیچ پوشه نشانکی پیدا نشد.",
     "submit": "افزودن پوشه"
+  },
+  "tasks": {
+    "defaultListName": "فهرست کار جدید",
+    "listOptions": "گزینه‌های فهرست کار",
+    "taskOptions": "گزینه‌های کار",
+    "renameList": "تغییر نام فهرست",
+    "deleteList": "حذف فهرست",
+    "renameTask": "تغییر نام کار",
+    "deleteTask": "حذف کار",
+    "addTask": "افزودن کار",
+    "emptyTitle": "هنوز فهرست کاری وجود ندارد",
+    "emptyHint": "برای پیگیری کارهایی که باید انجام دهید، یک فهرست بسازید.",
+    "emptyList": "کاری در این فهرست وجود ندارد",
+    "newTaskTitle": "عنوان کار",
+    "markComplete": "علامت‌گذاری به‌عنوان انجام‌شده",
+    "markIncomplete": "علامت‌گذاری به‌عنوان انجام‌نشده",
+    "description": "توضیحات",
+    "descriptionPlaceholder": "یادداشتی درباره این کار بنویسید…",
+    "setReminder": "تنظیم یادآور",
+    "removeReminder": "حذف یادآور",
+    "previousMonth": "ماه قبل",
+    "nextMonth": "ماه بعد",
+    "time": "زمان",
+    "timeFormatHint": "(۲۴ ساعته)",
+    "invalidTime": "زمان معتبر ۲۴ ساعته وارد کنید (HH:MM).",
+    "notificationPermission": "اعلان‌ها مسدود هستند. برای استفاده از یادآورها، آن‌ها را در تنظیمات افزونه Chrome فعال کنید.",
+    "hours": "ساعت",
+    "minutes": "دقیقه"
   }
 }

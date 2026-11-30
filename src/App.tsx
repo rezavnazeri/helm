@@ -15,7 +15,9 @@ import Home from './spaces/Home';
 import Bookmarks from './spaces/Bookmarks';
 import Sessions from './spaces/Sessions';
 import Notes from './spaces/Notes';
+import Tasks from './spaces/Tasks';
 import { createNote } from './services/noteSpace';
+import { createTaskList } from './services/taskSpace';
 import SpaceViewport from './components/SpaceViewport';
 import QuickAccess from './components/QuickAccess';
 import AddMenu, { type AddMenuOption } from './components/AddMenu';
@@ -69,6 +71,7 @@ const MainApp: React.FC = () => {
   const [leavingSpace, setLeavingSpace] = useState<Space | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [addDialog, setAddDialog] = useState<AddDialogState>(null);
+  const pendingTaskDraftRef = useRef<string | null>(null);
   const addOpen = addDialog !== null;
 
   const handleOpenSettings = useCallback(() => {
@@ -138,6 +141,13 @@ const MainApp: React.FC = () => {
   const safeActiveSpace = visibleSections.includes(activeSpace)
     ? activeSpace
     : 'home';
+
+  useEffect(() => {
+    const listId = pendingTaskDraftRef.current;
+    if (safeActiveSpace !== 'tasks' || !listId) return;
+    pendingTaskDraftRef.current = null;
+    window.dispatchEvent(new CustomEvent('helm:new-task-list', { detail: { listId } }));
+  }, [safeActiveSpace]);
 
   const activeIndex = Math.max(
     0,
@@ -214,6 +224,19 @@ const MainApp: React.FC = () => {
     [settings.visibleSpaces, updateSettings],
   );
 
+  const handleNewTaskList = useCallback(() => {
+    void createTaskList(t('tasks.defaultListName')).then((id) => {
+      if (id) {
+        if (activeSpace === 'tasks' && settings.visibleSpaces.tasks !== false) {
+          window.dispatchEvent(new CustomEvent('helm:new-task-list', { detail: { listId: id } }));
+        } else {
+          pendingTaskDraftRef.current = id;
+          showSpace('tasks');
+        }
+      }
+    });
+  }, [activeSpace, settings.visibleSpaces.tasks, showSpace, t]);
+
   const handleNewNote = useCallback(() => {
     const nameFor = (number: number) =>
       number === 0 ? t('notes.defaultName') : t('notes.defaultNumberedName', { number });
@@ -240,6 +263,12 @@ const MainApp: React.FC = () => {
       onSelect: handleOpenAddSession,
     },
     {
+      id: 'task-list',
+      icon: SECTION_ICONS.tasks,
+      label: t('navigation.newTaskList'),
+      onSelect: handleNewTaskList,
+    },
+    {
       id: 'note',
       icon: SECTION_ICONS.notes,
       label: t('navigation.newNote'),
@@ -252,6 +281,7 @@ const MainApp: React.FC = () => {
       case 'home':      return <Home />;
       case 'bookmarks': return <Bookmarks onAddFolder={handleOpenAddBookmark} />;
       case 'sessions':  return <Sessions onAddSession={handleOpenAddSession} onAddTabs={handleOpenAddTabs} />;
+      case 'tasks':     return <Tasks onAddList={handleNewTaskList} />;
       case 'notes':     return <Notes onAddNote={handleNewNote} />;
       default:
         return <div className="placeholder-space">{t(`common.${space}`)}</div>;

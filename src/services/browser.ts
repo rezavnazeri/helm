@@ -1,8 +1,3 @@
-/**
- * Helpers for opening links from the new tab page. Falls back to window.open
- * when running outside of the extension (e.g. in the Vite dev server).
- */
-
 const hasTabsApi = (): boolean =>
   typeof chrome !== 'undefined' && Boolean(chrome.tabs?.create);
 
@@ -67,10 +62,6 @@ export const BrowserService = {
     await chrome.windows.create({ url: list, focused: true });
   },
 
-  /**
-   * Opens every URL as a new tab right next to the current one. The first
-   * tab is activated.
-   */
   openAllInNewTabs: async (urls: Array<string | undefined>): Promise<void> => {
     const list = openableUrls(urls);
     if (list.length === 0) return;
@@ -93,11 +84,6 @@ export const BrowserService = {
     }
   },
 
-  /**
-   * "Open all": the first URL replaces the current tab, the rest open in new
-   * tabs next to it. The extra tabs are created first because navigating the
-   * current tab unloads this page.
-   */
   openAll: async (urls: Array<string | undefined>): Promise<void> => {
     const list = openableUrls(urls);
     if (list.length === 0) return;
@@ -128,10 +114,6 @@ export const BrowserService = {
     }
   },
 
-  /**
-   * Opens every URL as new tabs next to the current one and puts them in one
-   * tab group named `title`. The first tab is activated.
-   */
   openAsGroup: async (urls: Array<string | undefined>, title: string): Promise<void> => {
     const list = openableUrls(urls);
     if (list.length === 0) return;
